@@ -12,13 +12,13 @@ and each model resource as a DB row in a specific DB table.
 
 ### CRUD Operations
 
-Operation  | HTTP                | Notes
----------- | ------------------- | -----
-Create	   | POST /**URL** [[ :scroll: |Dictionary POST]]      | Request Body is the JSON object; returns with new `id`.
-Read 	   | GET /**URL**        | Gets list of complete `Collection`, in JSON format
-  	   | GET /**URL**/**ID** | Gets value of **ID**'s `Model`, in JSON format
-Update     | PUT /**URL**/**ID** | Update a named `Model`, inside the URL `Collection`
-Delete     | DELETE /**URL**/**ID** | Remove named `Model` from the URL `Collection`
+Operation  | HTTP                   | Transcript           | Notes
+---------- | ---------------------- | -------------------- | ----
+Create	   | POST /**URL**          | [[Dictionary POST]]  | Request Body is the JSON object; returns with new `id`.
+Read 	   | GET /**URL**           | [[Dictionary GET]] | Gets list of complete `Collection`, in JSON format
+  	   | GET /**URL**/**ID**    | [[Model GET]] | Gets value of **ID**'s `Model`, in JSON format
+Update     | PUT /**URL**/**ID**    | [[Model PUT]] | Update a named `Model`, inside the URL `Collection`
+Delete     | DELETE /**URL**/**ID** | [[Model DELETE]] | Remove named `Model` from the URL `Collection`
 
 There are also other operations, which admin in nature. To summarize:
 
