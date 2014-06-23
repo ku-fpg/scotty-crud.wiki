@@ -14,7 +14,7 @@ and each model resource as a DB row in a specific DB table.
 
 Operation  | HTTP                | Notes
 ---------- | ------------------- | -----
-Create	   | POST /**URL**       | Request Body is the JSON object; returns with new `id`.
+Create	   | POST /**URL** [[ :scroll: |Dictionary POST]]      | Request Body is the JSON object; returns with new `id`.
 Read 	   | GET /**URL**        | Gets list of complete `Collection`, in JSON format
   	   | GET /**URL**/**ID** | Gets value of **ID**'s `Model`, in JSON format
 Update     | PUT /**URL**/**ID** | Update a named `Model`, inside the URL `Collection`
@@ -34,4 +34,3 @@ Other
 
  * Do we need to support the OPTIONS request? 
  * What about the HEADER request?
-
