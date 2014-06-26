@@ -54,7 +54,7 @@ main = do
      , ""
      ]
 
-   session "Dictionary-OPTIONS.md"
+   session "Model-OPTIONS.md"
      [ "OPTIONS /users/" ++ iD ++ " HTTP/1.1"
      , "Host: backbonejs-beginner.herokuapp.com"
      , ""

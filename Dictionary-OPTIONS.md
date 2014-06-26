@@ -1,6 +1,6 @@
 ###### Request
 
-    OPTIONS /users/1 HTTP/1.1
+    OPTIONS /users HTTP/1.1
     Host: backbonejs-beginner.herokuapp.com
     
 
@@ -8,7 +8,7 @@
 
     HTTP/1.1 200 OK
     Transfer-Encoding: chunked
-    Date: Thu, 26 Jun 2014 22:04:15 GMT
+    Date: Thu, 26 Jun 2014 22:08:22 GMT
     Server: Warp/3.0.0.2
     Content-Type: text/plain
     Access-Control-Allow-Origin: *
