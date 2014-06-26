@@ -10,26 +10,13 @@
 ###### Response
 
     HTTP/1.1 200 OK
-    Access-Control-Allow-Headers: X-Requested-With, X-HTTP-Method-Override, Content-Type, Accep
-    Access-Control-Allow-Methods: POST, GET, PUT, DELETE, OPTIONS
-    Access-Control-Allow-Origin: *
+    Transfer-Encoding: chunked
+    Date: Thu, 26 Jun 2014 22:04:15 GMT
+    Server: Warp/3.0.0.2
     Content-Type: application/json
-    Date: Mon, 23 Jun 2014 21:53:18 GMT
-    X-Powered-By: Express
-    Content-Length: 221
-    Connection: Close
+    Access-Control-Allow-Origin: *
+    Access-Control-Allow-Methods: POST, GET, PUT, DELETE, OPTIONS
+    Access-Control-Allow-Headers: X-Requested-With, Content-Type, Accep
     
-    [
-      {
-        "id": "hwsbmevyd3icbu56gey6",
-        "firstname": "Harold",
-        "lastname": "Lloyd",
-        "age": 99
-      },
-      {
-        "id": "hwsbapm168evdx2gbxzq",
-        "firstname": "Thomas",
-        "lastname": "ougogu",
-        "age": 12
-      }
-    ]
+    07B
+    [{"lastname":"Bllllab","age":123,"firstname":"Bla","id":"foo"},{"lastname":"Lloyd","age":99,"firstname":"Harold","id":"1"}]

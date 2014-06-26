@@ -21,6 +21,12 @@ main = do
                   , "age" .= (99 :: Int)
                   ]
 
+   session "Dictionary-OPTIONS.md"
+    [ "OPTIONS /users HTTP/1.1"
+    , "Host: backbonejs-beginner.herokuapp.com"
+    , ""
+    ]
+
    out <- session "Dictionary-POST.md"
      [ "POST /users HTTP/1.1"
      , "User-Agent: curl/7.30.0"
@@ -48,6 +54,12 @@ main = do
      , ""
      ]
 
+   session "Dictionary-OPTIONS.md"
+     [ "OPTIONS /users/" ++ iD ++ " HTTP/1.1"
+     , "Host: backbonejs-beginner.herokuapp.com"
+     , ""
+     ]
+
    session "Model-GET.md"
      [ "GET /users/" ++ iD ++ " HTTP/1.1"
      , "User-Agent: curl/7.30.0"
@@ -56,7 +68,7 @@ main = do
      , "Content-Length: 0"
      , ""
      ]
-{-
+
    let Object db = o
    let o = Object $ HashMap.insert "age" (Number 22) db
    print o
@@ -80,13 +92,15 @@ main = do
      , "Accept: */*"
      , ""
      ]
--}
+
    return ()
    
    
 session :: String -> [String] -> IO String
 session fileName reqt = do
-	out <- readProcess "nc" ["localhost","3000"] -- ["backbonejs-beginner.herokuapp.com","80"]
+	out <- readProcess "nc" 
+	      ["localhost","3000"] 
+	    --  ["backbonejs-beginner.herokuapp.com","80"]
 	   $ concat [ msg ++ "\r\n" | msg <- reqt ]
         print $ head reqt
         print $ out
@@ -98,6 +112,7 @@ session fileName reqt = do
         let out' = map (\ v -> case v of
                                  HDR x _ _ -> x
                                  SPACE -> ""
+                                 REST "" -> ""
                                  REST m | len /= 0 -> take len m
                                         | otherwise -> 
                                               let hex = takeWhile (not . isSpace) m 
