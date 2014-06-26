@@ -1,4 +1,4 @@
-{-# LANGUAGE OverloadedStrings #-}
+{-# LANGUAGE OverloadedStrings, ScopedTypeVariables #-}
 import System.Process
 import Data.Char
 import Data.List
@@ -56,7 +56,7 @@ main = do
      , "Content-Length: 0"
      , ""
      ]
-
+{-
    let Object db = o
    let o = Object $ HashMap.insert "age" (Number 22) db
    print o
@@ -80,25 +80,30 @@ main = do
      , "Accept: */*"
      , ""
      ]
-
+-}
    return ()
    
    
 session :: String -> [String] -> IO String
 session fileName reqt = do
-	out <- readProcess "nc" ["backbonejs-beginner.herokuapp.com","80"]
+	out <- readProcess "nc" ["localhost","3000"] -- ["backbonejs-beginner.herokuapp.com","80"]
 	   $ concat [ msg ++ "\r\n" | msg <- reqt ]
         print $ head reqt
         print $ out
         
         let msg = parse $ lines out        
 
---	print msg
+	print msg
         let len = head ([ read $ dropWhile isSpace r | HDR _ "Content-Length:" r <- msg ] ++ [0]) :: Int
         let out' = map (\ v -> case v of
                                  HDR x _ _ -> x
                                  SPACE -> ""
-                                 REST m -> take len m) msg
+                                 REST m | len /= 0 -> take len m
+                                        | otherwise -> 
+                                              let hex = takeWhile (not . isSpace) m 
+                                                  sz :: Int = read $ "0x" ++ hex
+                                              in hex ++ take (sz+2) (dropWhile (not . isSpace) m)
+                        ) msg
 
         writeFile fileName $ unlines $
                 [ "###### Request"] ++
