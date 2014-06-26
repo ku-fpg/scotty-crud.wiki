@@ -27,6 +27,13 @@ URL             | GET | POST | PUT | DELETE | OPTIONS | HEADER |
 /**URL**        | :white_check_mark: | :white_check_mark: | - | - | :white_check_mark: | :white_check_mark: |
 /**URL**/**ID** | :white_check_mark: | - | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 
+There are also pre-flight checks if you are x-domain
+
+Operation  | HTTP                    | Transcript           | Notes
+---------- | ----------------------- | -------------------- | ----
+Pre-flight | OPTIONS /**URL**        | [[Dictionary OPTIONS ]]  | Request permissions to use x-domain |
+           | OPTIONS /**URL**/**ID** | [[Model OPTIONS ]]  | Request permissions to use x-domain |
+
 --------------------
 
 Other
