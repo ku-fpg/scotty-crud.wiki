@@ -20,7 +20,7 @@ or you can compress in-place.
 
 ## crud table
 
-This displays a db in tabular form, sending the output to stdin.
+This displays a db in tabular form, sending the output to stdout.
 
     crud table < input.json | less
 
