@@ -2,6 +2,10 @@ There are various tools provided, via the `crud` command.
 The rule is we read where possible from stdin, unless
 we plan to update a file.
 
+## crud [--read-only] server db.json /users 3000
+
+Serve up db.json as a RESTful CRUD on URL path /users, port 3000, using scotty.
+
 ## crud compress
 
 You can act on stdin, and output to stdout.
