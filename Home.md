@@ -1,4 +1,4 @@
-CRUD is an persistent container. The values inside a CRUD can be:
+A CRUD is an persistent container. The values inside a CRUD can be:
  * Created,
  * Read,
  * Updated, and
