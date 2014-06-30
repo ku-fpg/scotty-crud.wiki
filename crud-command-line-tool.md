@@ -4,9 +4,9 @@ we plan to update a file.
 
 ## crud server
 
-Serve up db.json as a RESTful CRUD on URL path /users, port 3000, using scotty.
+Serve up db.json as a RESTful CRUD on URL path /db.json, port 3000, using scotty.
 
-    crud [--read-only] server db.json /users 3000
+    crud [--read-only] server 3000 db.json [db2.json ...]
 
 ## crud compress
 
