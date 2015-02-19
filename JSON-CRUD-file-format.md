@@ -13,7 +13,7 @@ The file format is a flat file of JSON records,
 with changes appended to the end of the file only. There is always an "id" field in a record,
 and later records (as per the "id" value) overwrite earlier records.
 
-    {"id":"ABCD","firstname":"Roger","lastname":"Rabbit","age",21} 
+    {"id":"ABCD","firstname":"Roger","lastname":"Rabbit","age":21} 
 
 These JSON records/rows are stored on individual lines in the file, for readability only.
 Note that the list of records is not a JSON array, because we support appending to a file.
