@@ -41,3 +41,15 @@ Other
 
  * Do we need to support the OPTIONS request? 
  * What about the HEADER request?
+
+From <https://jcalcote.wordpress.com/2008/10/16/put-or-post-the-rest-of-the-story/>,
+about PUT vs POST:
+
+After that discussion, a more realistic mapping would seem to be:
+
+ * Create = PUT iff you are sending the full content of the specified resource (URL).
+ * Create = POST if you are sending a command to the server to create a subordinate of the specified resource, using some server-side algorithm.
+ * Retrieve = GET.
+ * Update = PUT iff you are updating the full content of the specified resource.
+ * Update = POST if you are requesting the server to update one or more subordinates of the specified resource.
+ * Delete = DELETE.
